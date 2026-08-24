@@ -1,0 +1,11 @@
+adb shell pm list packages | grep "关键词"  # 查找包名
+
+adb shell dumpsys package com.pinkcore.tkfm | findstr "MainActivity"  # 查找主活动
+
+
+
+adb -s 192.168.123.7:5555 shell am start -n com.pinkcore.TKFM/com.unity3d.player.UnityPlayerActivity
+
+<div class="border-1"></div>
+
+selectedAction.mode === ACTION_MODE.point || selectedAction.mode === ACTION_MODE.percent

@@ -1,0 +1,1 @@
+Z:\program\python3.12.7\python.exe Z:\Database\Project\YOLO\AutoDailyTKFM\tools\train_训练.py
