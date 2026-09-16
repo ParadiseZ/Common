@@ -4,21 +4,6 @@
 
 * 小于48G(参考)时，调整虚拟内存，以达成物理内存+虚拟内存>=48G
 * 调整步骤：设置➡️系统➡️系统信息（最下面）➡️高级系统设置➡️高级➡️性能 | 设置➡️高级➡️更改➡️选择设置虚拟内存的盘符➡️自定义大小，设置初始值和最大值➡️点击每个对话框的确定
-* 
-
-## 配置github访问(若有需要，不一定能正常访问)
-
-C:\Windows\System32\drivers\etc，host文件里新增以下内容
-
-```
-#Github Hosts Start
-140.82.114.25 alive.github.com
-140.82.121.3 github.com
-185.199.110.133 raw.githubusercontent.com
-140.82.121.5 api.github.com
-```
-
-若以上操作还是不能进入github，请自行解决网络问题。
 
 ## 下载X-AnyLabeling
 
@@ -87,7 +72,9 @@ pause
 * 按需清理缓存
   pip cache purge
 
-#  二、数据集准备与增强
+#  二、数据集增强
+
+## 注意：在增强前使用tools/moveOtherImages.py，将没有标注的图像从val/images移动到val/otherimgs，否则会影响训练效果
 
 * 用X-AnyLabeling，打开val/images目录，**导出**➡️YOYO HBB，选择数据集对应配置文件的txt文档➡️跳过空标签
 
@@ -117,6 +104,8 @@ pause
 
 **以下内容都在项目目录，cmd命令行里运行**
 
+* 模型选择：推荐yolo26n用来文字检测，够用，yolo26s用来目标检测。如果你有更好的方案，欢迎交流。
+
 * 确认配置（不用运行）：
 
   ```
@@ -143,6 +132,11 @@ pause
 
 # 四、查看模型训练效果
 
+训练命令行的最后输出结果的最后一列，数值越低说明精度越低，可用以下步骤处理：
+
+* 处理低精度的标签内容（val/images里标注文件是否有问题？）
+* 查看数据增强内容有没有问题（train/image和train/annotations）
+
 # 五、导出onnx模型
 
 **以下内容都在项目目录，cmd命令行里运行**
@@ -157,16 +151,21 @@ pip install onnx onnxruntime onnxslim
 
   ```
   model = YOLO("D:\\Project\\YoloModel\\bh3_26062401\\best_txt.pt")
-  # Export the model to NCNN with arguments
-  model.export(format='onnx',half=True,imgsz=800 )
+  model.export(format='onnx',half=True,imgsz=800,opset=20,nms=False)
   ```
 
   * 替换YOLO中的内容为实际模型路径。
 
   * 确认format参数值是否是onnx、imgsz内容是否和第三步里的输入图像尺寸，half=True以半精度（FP16）存储模型权重及张量
+  * nms=False表示导出模型时不包含非极大值抑制（NMS）层
+    * yolo26，设置为False时，需在程序模型配置的后处理里设置End-to-End；设为None时，需在程序模型配置的后处理里设置Legacy-NMS
+    * 比26版本更低的模型请设置为None，需在程序模型配置的后处理里设置Legacy-NMS
   * 如果后续用 **CPU 或老款 GPU（如 GTX 10 系列以下）** 运行，**half=True**可能直接报错或不支持
 
 * 运行以下命令：
 
 ​	python tools/export_model.py
 
+#  六、继续训练
+
+这里可以参考

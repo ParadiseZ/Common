@@ -4,5 +4,5 @@ datasets/*
 test/*/.py
 tools/label/**
 tools/script_set_info/**
-
 .vscode
+__pycache__/

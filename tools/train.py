@@ -13,22 +13,6 @@ model = YOLO("yolo26s.pt") # img
 
 yaml_path = "./datasets/coco8_img.yaml"
 
-#model = YOLO("D:/Database/Project/YOLO/AutoDailyTKFM/model/241107v11/last.pt")
-#model = YOLO("D:/Database/Project/YOLO/AutoDailyTKFM/model/yolov8s.pt")
-#model = YOLO("D:/Database/Project/YOLO/AutoDailyTKFM/runs/detect/train/weights/last.pt")
-#model = YOLO("D:/Database/Project/YOLO/train_res_model/241114_60_v11/best.pt")
-
-
-# # 冻结模型的底层特征提取器【继续训练】
-# model.freeze()
-
-# # 或者指定冻结哪些层
-# #model.freeze(['backbone'])
-
-# # 如果需要解冻某些层（例如只训练高层部分）
-# #model.unfreeze(['head'])
-#coco
-#results = model.train(data=yaml_path, epochs=50, imgsz=640, resume=False ,device="cpu",batch = 16, amp = False,half = True)
 if __name__ == "__main__":
     #model.info()
     #imgsz * multi_scale

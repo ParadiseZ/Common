@@ -1,10 +1,9 @@
 from ultralytics import YOLO
 
 # Create a model
-#model = YOLO("D:/Database/Project/YOLO/AutoDailyTKFM/model/best.pt")  # load a custom model
-model = YOLO("D:\\Project\\YoloModel\\bh3_26062401\\best_txt.pt")  # load a custom model
+model = YOLO("D:\\Project\\YoloModel\\tkfm_26091501\\best_label.pt")
 # Export the model to NCNN with arguments
-model.export(format='onnx',half=True,imgsz=800 )
+model.export(format='onnx',half=True,imgsz=800,opset=20,nms=False)
 #model.export(format='ncnn',imgsz=640, half = True)
 #pnnx ./best.pt inputshape=[1,3,480,480] inputshape2=[1,3,960,960]
 
