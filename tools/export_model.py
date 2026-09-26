@@ -1,7 +1,7 @@
 from ultralytics import YOLO
 
 # Create a model
-model = YOLO("D:\\Project\\YoloModel\\tkfm_26091501\\best_label.pt")
+model = YOLO("D:\\Project\\YoloModel\\tkfm_26092601\\best_label.pt")
 # Export the model to NCNN with arguments
 model.export(format='onnx',half=True,imgsz=800,opset=20,nms=False)
 #model.export(format='ncnn',imgsz=640, half = True)

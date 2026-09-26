@@ -1,0 +1,75 @@
+# COCO 2017 dataset http://cocodataset.org
+
+# If you are using Windows system,
+# the dataset path should be like this:
+# train: dataset\coco\images\train2017
+# because windows use "\" as separator, linux use "/" as separator.
+path: ../datasets/
+train: train/images # train images
+val: val/images # val images
+test: test/images # test images (optional)
+
+# number of classes
+nc: 54
+# whether it is coco dataset, only coco dataset should be set to True.
+is_coco: False
+
+#资源下载中/档案读取中
+names:
+  0: X
+  1: 返回
+  2: 银币
+  3: 魂晶
+  4: 魔晶石
+  5: 记忆宝珠
+  6: 无名的记忆碎片
+  7: 招募命令 #征才加速
+  8: 机密情报 #每日任务
+  9: 经商证明 #每日任务
+  10: 战争演习 #每日任务
+  11: 召唤契约
+  12: 召唤契约十抽券
+  13: 小型经验药水
+  14: 中型经验药水
+  15: 大型经验药水
+  16: 特大型经验药水
+  17: 微型体力药水
+  18: 初级体力药水
+  19: 上级体力药水
+  20: 微型调教药水
+  21: 初级调教药水
+  22: 上级调教药水
+  23: 扫荡券
+  24: 刷新 #登录页/玩家信息页/
+  25: -减小 #减小/贸易订单关闭？/删除好友
+  26: +增大 #增大/添加魂晶/体力/
+  27: 协会_可领取
+  28: 已领取 #✔
+  29: 派遣展开
+  30: 体力图标
+  31: 炼金入口
+  32: 任务入口 
+  33: 月卡入口
+  34: 邮件入口
+  35: 紫水晶
+  36: 蓝宝石
+  37: 角色卡
+  38: 角色卡排序切换
+  39: 左翻 #角色卡/队伍
+  40: 右翻 #角色卡/队伍
+  41: 龙玉 #协会商店货币
+  42: 购买许可 #交易所货币
+  43: 调教材料 #左下角红心
+  44: 禁忌果实
+  45: 调教点 #图标
+  46: 限时活动入口
+  47: 星级奖励_可领取
+  48: 星级奖励_已领取
+  49: 协会共斗血量 #注意超低血量未标注
+  #协会共斗奖励 #已过时?
+  50: 奖励箱 #协会共斗奖励_新
+  51: 招募时间^ #全境征才
+  52: 招募时间v #全境征才
+  53: ^最大
+  #活动_遮阳伞
+# cass names

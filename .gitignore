@@ -1,8 +1,9 @@
 *.pt
 .venv
-datasets/*
+datasets/train/*
+datasets/val/*
 test/*/.py
 tools/label/**
 tools/script_set_info/**
 .vscode
-__pycache__/
+__pycache__/

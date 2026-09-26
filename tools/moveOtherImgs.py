@@ -20,8 +20,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 
 # 默认目录路径
-DEFAULT_IMAGES_DIR = PROJECT_ROOT / "datasets" / "val" / "images"
-DEFAULT_OTHER_DIR = PROJECT_ROOT / "datasets" / "val" / "otherimgs"
+DEFAULT_IMAGES_DIR = PROJECT_ROOT / "datasets" / "val" /"images"
+DEFAULT_OTHER_DIR = PROJECT_ROOT / "datasets" / "val" / "part_img"
 
 
 def resolve_path(p: str, default_path: Path) -> Path:
