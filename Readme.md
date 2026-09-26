@@ -57,7 +57,7 @@ pause
 
 * 安装python包
 
-​	pip install ultralytics scikit-image lxml
+​	pip install ultralytics
 
 * 卸载ultralytics 自带工具
 
@@ -74,29 +74,24 @@ pause
 
 #  二、数据集增强
 
-## 注意：在增强前使用tools/moveOtherImages.py，将没有标注的图像从val/images移动到val/otherimgs，否则会影响训练效果
+## 注意：在增强前使用tools/moveOtherImages.py，将没有标注的图像从val/images移动到val/part_img，否则会影响训练效果
 
 * 用X-AnyLabeling，打开val/images目录，**导出**➡️YOYO HBB，选择数据集对应配置文件的txt文档➡️跳过空标签
 
-* **导出**➡️VOC 检测
-
 **以下内容都在项目目录，cmd命令行里运行**
 
-* 确认配置（不用运行）
+* 确认配置
 
   ```
-  need_aug_num = 10  # 每张图片需要增强的次数
+  parser.add_argument("--num", type=int, default=10,
+                        help="每张图片需要生成的增强份数")
   ```
 
-  调整次数为合适的大小，一般10-15即可。
+  调整次数为合适的大小，一般8-15即可。
 
-* 运行以下命令，生成训练集VOC 检测xml文件、训练集：
+* 运行以下命令：
 
-  python tools/trainDataAdd_xml.py
-
-* 用X-AnyLabeling，打开train/images目录，**上传**➡️VOC 检测
-
-* **导出**➡️YOYO HBB
+  python tools/trainDataAdd_json.py
 
 * 检查datasets/train/labels文件夹下是否有文件
 
@@ -106,17 +101,19 @@ pause
 
 * 模型选择：推荐yolo26n用来文字检测，够用，yolo26s用来目标检测。如果你有更好的方案，欢迎交流。
 
-* 确认配置（不用运行）：
+* 确认配置：
 
   ```
   results = model.train(data=yaml_path, epochs=100, imgsz=800, 
-                            resume=False ,device=0,batch = 0.4, amp = True,half = True, patience=10, 
-                            rect = False, multi_scale=0.16)
+                            resume=False ,device=0,batch = 0.9, amp = True,half = True, patience=10, 
+                            rect = False, multi_scale=0.16,
+                            fliplr=0.0         # 水平翻转关闭
+                            )
   ```
 
   - **data**：数据集配置文件路径（YAML格式），包含训练集、验证集路径、类别数及类别名称等关键信息。
   - **epochs**：训练总轮数，此处设为100，即模型将遍历整个训练集100次。取决于数据集的大小
-  - **imgsz**：输入图像尺寸，统一缩放为800×800像素后再送入网络。
+  - **imgsz**：输入图像尺寸，若需支持16:10或21:9等比例，建议设为较大值，且multi_scale设为合理值。
   - **resume**：是否恢复上次中断的训练，False表示从头开始训练。
   - **device**：训练使用的设备，0表示使用第一个GPU（若为CPU则填'cpu'，单引号也需要）。
   - **batch**：批量大小，设为0.4表示采用自动批处理策略（基于GPU内存动态调整，实际批大小约为总显存的40%）。
@@ -135,7 +132,7 @@ pause
 训练命令行的最后输出结果的最后一列，数值越低说明精度越低，可用以下步骤处理：
 
 * 处理低精度的标签内容（val/images里标注文件是否有问题？）
-* 查看数据增强内容有没有问题（train/image和train/annotations）
+* 查看数据增强内容有没有问题（用x-anylabeling查看train/image文件夹，看生成的标注是否有问题）
 
 # 五、导出onnx模型
 
@@ -147,7 +144,7 @@ pause
 pip install onnx onnxruntime onnxslim
 ```
 
-* 打开 tools/export_model.py文件，确认配置（不用运行）
+* 打开 tools/export_model.py文件，确认配置
 
   ```
   model = YOLO("D:\\Project\\YoloModel\\bh3_26062401\\best_txt.pt")
@@ -168,4 +165,4 @@ pip install onnx onnxruntime onnxslim
 
 #  六、继续训练
 
-这里可以参考
+暂未研究，若使用上次训练后的模型上训练，可能导致精度下降，目前建议重新训练。

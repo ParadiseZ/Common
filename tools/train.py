@@ -17,7 +17,7 @@ if __name__ == "__main__":
     results = model.train(data=yaml_path, epochs=100, imgsz=800, resume=False ,device=0,batch = 0.7, 
                           amp = True,half = True, patience=10, rect = False, multi_scale=0.16,
                           fliplr=0.0         # 水平翻转关闭
-                          ## 使用本地增强数据集，故关闭以下内容
+                          ## 使用官方默认配置
                             # ,mosaic=0.0,         # 马赛克关闭
                             # mixup=0.0,          # 混合增强关闭
                             # hsv_h=0.015,        # gu色调轻度扰动

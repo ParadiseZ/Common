@@ -115,17 +115,17 @@ def select_or_load_config(specified_path: Optional[str] = None) -> Tuple[str, Di
                 print(f"  {i}. {tag:<8} {ypath}")
             print("=" * 65)
             while True:
-                choice = input(f"请输入数字选择 (1~{len(all_yamls)}, 默认 1): ").strip()
+                choice = input(f"请输入数字选择 (1~{len(all_yamls)}, 默认 2): ").strip()
                 if not choice:
-                    target_yaml = all_yamls[0]
+                    target_yaml = all_yamls[1]
                     break
                 if choice.isdigit() and 1 <= int(choice) <= len(all_yamls):
                     target_yaml = all_yamls[int(choice) - 1]
                     break
                 print("输入无效，请重新输入！")
         else:
-            # 非交互式环境下默认选用第一个 (通常是 coco8_img.yaml)
-            target_yaml = all_yamls[0]
+            # 非交互式环境下默认选用第二个 (通常是 coco8_img.yaml)
+            target_yaml = all_yamls[1]
 
     with open(target_yaml, "r", encoding="utf-8") as f:
         config_data = yaml.safe_load(f)
@@ -820,15 +820,15 @@ def main():
                         help="输出增强图片目录 (默认自动根据 YAML 中的 train/images 推导)")
     parser.add_argument("--save_txt_dir", type=str, default=None,
                         help="输出 YOLO TXT 标签目录 (默认自动推导为 train/labels)")
-    parser.add_argument("--need_aug_num", type=int, default=10,
+    parser.add_argument("--num", type=int, default=10,
                         help="每张图片需要生成的增强份数")
-    parser.add_argument("--num_workers", type=int, default=4,
+    parser.add_argument("--works", type=int, default=4,
                         help="并发进程数")
     parser.add_argument("--seed", type=int, default=42,
                         help="随机种子 (-1 为完全随机)")
     parser.add_argument("--clear_output", action=argparse.BooleanOptionalAction, default=True,
                         help="是否在增强前清空输出目录")
-    parser.add_argument("--draw_debug", type=int, default=6,
+    parser.add_argument("--draw_debug", type=int, default=4,
                         help="生成完成后，随机抽取指定张数的增强样本，从 TXT 标签反算画框保存至 debug_preview 供肉眼直观验证 (0 为不生成)")
 
     # 算子微调参数
